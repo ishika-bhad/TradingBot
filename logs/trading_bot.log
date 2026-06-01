@@ -1,0 +1,31 @@
+2026-06-01T07:18:14 | INFO     | trading_bot | Logging initialised — file: /home/claude/trading_bot/logs/trading_bot.log
+2026-06-01T07:18:14 | INFO     | trading_bot.test | === MARKET ORDER TEST ===
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | → POST /fapi/v1/order  params={"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": "0.001", "timestamp": 1717200000000}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Submitting order: {"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": "0.001"}
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | ← HTTP 200  body={"orderId": 3865923640, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "testOrder1", "price": "0", "avgPrice": "67425.50", "origQty": "0.001", "executedQty": "0.001", "type": "MARKET", "side": "BUY"}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Order placed — id=3865923640  status=FILLED  executedQty=0.001  avgPrice=67425.50
+2026-06-01T07:18:14 | INFO     | trading_bot.test | === LIMIT ORDER TEST ===
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | → POST /fapi/v1/order  params={"symbol": "ETHUSDT", "side": "SELL", "type": "LIMIT", "quantity": "0.01", "price": "3000", "timeInForce": "GTC", "timestamp": 1717200060000}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Submitting order: {"symbol": "ETHUSDT", "side": "SELL", "type": "LIMIT", "quantity": "0.01", "price": "3000", "timeInForce": "GTC"}
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | ← HTTP 200  body={"orderId": 3865923641, "symbol": "ETHUSDT", "status": "NEW", "clientOrderId": "testOrder2", "price": "3000", "avgPrice": "0", "origQty": "0.01", "executedQty": "0", "type": "LIMIT", "side": "SELL"}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Order placed — id=3865923641  status=NEW  executedQty=0  avgPrice=0
+2026-06-01T07:18:14 | INFO     | trading_bot.test | === STOP-LIMIT ORDER TEST ===
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | → POST /fapi/v1/order  params={"symbol": "BTCUSDT", "side": "SELL", "type": "STOP", "quantity": "0.001", "price": "64000", "stopPrice": "64500", "timeInForce": "GTC"}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Submitting order: {"symbol": "BTCUSDT", "side": "SELL", "type": "STOP", "quantity": "0.001", "price": "64000", "stopPrice": "64500"}
+2026-06-01T07:18:14 | DEBUG    | trading_bot.test | ← HTTP 200  body={"orderId": 3865923642, "symbol": "BTCUSDT", "status": "NEW", "type": "STOP", "side": "SELL", "price": "64000", "stopPrice": "64500", "origQty": "0.001", "executedQty": "0"}
+2026-06-01T07:18:14 | INFO     | trading_bot.test | Order placed — id=3865923642  status=NEW  executedQty=0  avgPrice=0
+2026-06-01T07:18:14 | WARNING  | trading_bot.test | Validation failed: Price is required for LIMIT orders.
+2026-06-01T13:32:56 | INFO     | trading_bot | Logging initialised — file: C:\project\trading_bot\logs\trading_bot.log
+2026-06-01T13:32:56 | DEBUG    | trading_bot.cli | Settings loaded: Settings(api_key=***Bpvg, base_url=https://testnet.binancefuture.com, log_level=INFO)
+2026-06-01T13:32:56 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01T13:32:56 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-06-01T13:32:56 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-06-01T13:32:56 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-06-01T13:32:56 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-06-01T13:32:56 | INFO     | trading_bot.validators | All parameters validated successfully: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': Decimal('0.001')}
+2026-06-01T13:32:56 | INFO     | trading_bot.orders | Submitting order: {"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": "0.001"}
+2026-06-01T13:32:56 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001'}
+2026-06-01T13:32:56 | DEBUG    | trading_bot.client | → POST /fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.001', 'timestamp': 1780300976029}
+2026-06-01T13:32:56 | DEBUG    | trading_bot.client | ← HTTP 401  body={"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-06-01T13:32:56 | ERROR    | trading_bot.client | Binance API error — code=-2015  msg=Invalid API-key, IP, or permissions for action
+2026-06-01T13:32:56 | ERROR    | trading_bot.orders | Order placement error — code=-2015  msg=Invalid API-key, IP, or permissions for action
