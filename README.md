@@ -1,7 +1,18 @@
 # Binance Futures Testnet Trading Bot
 
 A clean, structured Python CLI application for placing and managing orders on the **Binance USDT-M Futures Testnet**.  
-Credentials are loaded automatically from a `.env` file — no flags needed at runtime.
+
+---
+## Features
+
+| Feature | Details |
+|---|---|
+| Order types | MARKET, LIMIT, STOP (Stop-Limit), STOP_MARKET, TAKE_PROFIT, TAKE_PROFIT_MARKET |
+| Sides | BUY / SELL |
+| CLI | Click-based with validation, env-var support, help text |
+| Logging | Rotating file + console handler; DEBUG-level API traces in file |
+| Error handling | Validation errors, API errors (Binance error codes), network failures |
+| Structure | Layered: `client.py` → `orders.py` → `cli.py` |
 
 ---
 
@@ -11,17 +22,14 @@ Credentials are loaded automatically from a `.env` file — no flags needed at r
 trading_bot/
 ├── bot/
 │   ├── __init__.py
-│   ├── config.py          # .env loader — single source of truth for settings
-│   ├── client.py          # Binance REST client (HMAC signing, retries, error handling)
-│   ├── orders.py          # Order management + pretty-printed summaries/responses
-│   ├── validators.py      # Input validation (symbol, side, qty, price, stop price)
+│   ├── client.py          # Binance REST client (signing, HTTP, error handling)
+|   ├── config.py          # .env loader — single source of truth for settings
+│   ├── orders.py          # Order management + pretty-printing
+│   ├── validators.py      # Input validation (symbol, side, qty, price, …)
 │   └── logging_config.py  # Rotating file + console logging setup
 ├── logs/
-│   └── trading_bot.log    # Written at runtime (git-ignored)
+│   └── trading_bot.log    # Written at runtime
 ├── cli.py                 # Click CLI entry point
-├── .env                   # Your real credentials — NEVER commit (git-ignored)
-├── .env.example           # Safe template to commit
-├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
@@ -158,13 +166,12 @@ Written to `logs/trading_bot.log` (rotating, max 5 MB × 3 backups).
 
 ## Error Handling
 
-| Scenario                                          | Behaviour                                      |
-| ------------------------------------------------- | ---------------------------------------------- |
-| Missing/placeholder `.env` values                 | `ConfigError` printed; exit 1                  |
-| Invalid symbol / side / order type                | `ValidationError` before any API call          |
-| Missing price for LIMIT order                     | `ValidationError` before any API call          |
-| Binance API error (e.g. -2010 insufficient funds) | Error code + message printed and logged        |
-| Network failure / timeout                         | Retried up to 3× then `BinanceAPIError` raised |
+| Error type                                        | Behaviour                                     |
+| ------------------------------------------------- | --------------------------------------------- |
+| Invalid symbol / side / order type                | ValidationError printed; exit code 1          |
+| Missing price for LIMIT order                     | ValidationError before any API call           |
+| Binance API error (e.g. -2010 insufficient funds) | Error code + message printed and logged       |
+| Network failure / timeout                         | Retried up to 3×; then BinanceAPIError raised |
 
 ---
 
